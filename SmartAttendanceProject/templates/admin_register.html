@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Register</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="main-card">
+<h1>Admin Registration</h1>
+<form method="POST">
+<input name="username" placeholder="Enter Username" required>
+<input name="password" type="password" placeholder="Enter Password" required>
+<button class="btn btn-green">Register</button>
+</form>
+<a href="/admin_login" class="btn btn-blue">Login</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Face Capture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-card">
+    <h1>📸 Capture Face</h1>
+
+    <div class="camera-box">
+        <video id="video" autoplay></video>
+    </div>
+
+    <button class="btn btn-green" onclick="capture()">Capture</button>
+
+    <p id="msg"></p>
+
+    <a href="/" class="btn btn-blue">⬅ Back</a>
+</div>
+
+<script>
+const video = document.getElementById("video");
+
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => video.srcObject = stream);
+
+function capture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+
+    const image = canvas.toDataURL("image/jpeg");
+
+    const params = new URLSearchParams(window.location.search);
+    const student_id = params.get("id");
+
+    fetch(`/save_face/${student_id}`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ image: image })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("msg").innerText = data.message;
+    });
+}
+</script>
+
+</body>
+</html>

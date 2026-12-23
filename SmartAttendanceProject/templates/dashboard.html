@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<!-- 🔝 NAVBAR -->
+<div class="navbar">
+    <div class="logo"><span class="logo-mark">●</span> Smart Attendance</div>
+
+    <div class="nav-links">
+        <a href="/admin_register">Admin Register</a>
+        <a href="/admin_login">Admin Login</a>
+        <a href="/register">Register</a>
+        <a href="/attendance">Attendance</a>
+    </div>
+</div>
+
+<!-- 📊 MAIN CONTENT -->
+<main class="dashboard-content">
+    <p class="eyebrow">Student attendance system</p>
+    <h1>Welcome to your dashboard</h1>
+    <p class="dashboard-intro">Register students, capture their face securely, and mark attendance in a few steps.</p>
+    <div class="datetime" id="datetime"></div>
+
+    <div class="cards">
+
+        <div class="card-box">
+            <div class="card-icon" aria-hidden="true">🔐</div>
+            <h2>Admin access</h2>
+            <p>Review attendance totals and download records.</p>
+            <a href="/admin_login">Open admin →</a>
+        </div>
+
+        <div class="card-box">
+            <div class="card-icon" aria-hidden="true">🧑‍🎓</div>
+            <h2>Register a student</h2>
+            <p>Create a student profile and set up face capture.</p>
+            <a href="/register">Start registration →</a>
+        </div>
+
+        <div class="card-box">
+            <div class="card-icon" aria-hidden="true">📅</div>
+            <h2>Mark attendance</h2>
+            <p>Verify a student with their ID, password, and camera.</p>
+            <a href="/attendance">Take attendance →</a>
+        </div>
+
+    </div>
+</main>
+
+<!-- ⏰ TIME SCRIPT -->
+<script>
+function updateTime() {
+    const now = new Date();
+    document.getElementById("datetime").innerHTML =
+        "📆 " + now.toLocaleDateString() + " | ⏰ " + now.toLocaleTimeString();
+}
+setInterval(updateTime, 1000);
+updateTime();
+</script>
+
+</body>
+</html>

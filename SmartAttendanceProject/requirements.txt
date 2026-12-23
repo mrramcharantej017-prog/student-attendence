@@ -1,0 +1,6 @@
+setuptools<82
+flask
+opencv-python
+face-recognition
+numpy
+cryptography

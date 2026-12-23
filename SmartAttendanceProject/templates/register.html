@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Registration</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-card">
+    <h2>🧑 Student Registration</h2>
+
+    {% if error %}
+    <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/generate_password">
+        <input type="text" name="student_id" placeholder="Enter Student ID" required>
+        <button class="btn btn-green">Generate Password</button>
+    </form>
+
+    <a href="/" class="btn btn-blue">⬅ Back</a>
+</div>
+
+<!-- POPUP (UNCHANGED LOGIC) -->
+{% if show_popup %}
+<div class="popup-overlay">
+    <div class="popup">
+
+        <h3>🎉 Registration Successful</h3>
+
+        <div class="info-box">
+            <span>Student ID</span>
+            <strong>{{ student_id }}</strong>
+        </div>
+
+        <div class="info-box password">
+            <span>Password</span>
+            <strong>{{ password }}</strong>
+        </div>
+
+        <button onclick="goNext()">➡ Capture Face</button>
+
+    </div>
+</div>
+{% endif %}
+
+<script>
+function goNext() {
+    const studentId = "{{ student_id }}";
+    window.location.href = "/face?id=" + studentId;
+}
+</script>
+
+</body>
+</html>

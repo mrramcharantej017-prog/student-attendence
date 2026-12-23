@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-card">
+    <h1>📅 Attendance</h1>
+
+    <input type="text" id="student_id" placeholder="Enter Student ID">
+<input type="password" id="password" placeholder="Enter Password">
+
+    <div class="camera-box">
+        <video id="video" autoplay></video>
+    </div>
+
+    <button class="btn btn-orange" onclick="capture()">Scan Face</button>
+
+    <p id="result"></p>
+
+    <a href="/" class="btn btn-blue">⬅ Back</a>
+</div>
+
+<script>
+const video = document.getElementById("video");
+
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => video.srcObject = stream);
+
+function capture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+
+    const image = canvas.toDataURL("image/jpeg");
+
+    fetch("/match_face", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            student_id: document.getElementById("student_id").value,
+            password: document.getElementById("password").value,
+            image: image
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = data.message;
+    });
+}
+</script>
+
+</body>
+</html>
